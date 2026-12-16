@@ -1,0 +1,14 @@
+# ESPHome secrets and build output
+firmware/secrets.yaml
+firmware/.esphome/
+# Per-board keys created by build_rev7.py
+firmware/private-*/
+# KiCad local/temporary files
+*.kicad_prl
+*-backups/
+_autosave-*
+*.lck
+fp-info-cache
+# Python
+__pycache__/
+.venv/
