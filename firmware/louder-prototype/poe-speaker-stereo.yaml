@@ -1,0 +1,54 @@
+# ============================================================
+# PoE-speaker prototype - stereo (variant A)
+# ============================================================
+# Hardware:
+#   - Sonocotta Louder-ESP32-S3 (TAS5805M), external antenna version
+#   - W5500 Ethernet module on the board's Ethernet header
+#   - IEEE 802.3at (PoE+) splitter, 12 V output -> board power input
+#   - Passive speakers, 4-8 ohm
+#
+# Builds on Sonocotta's upstream config (Apache 2.0), imported as a
+# package pinned to a reviewed revision. Update both refs together.
+# Only our choices are overridden here.
+#
+# Power budget (to be verified on the bench):
+#   PoE+ gives ~25.5 W at the device. Logic + W5500 + conversion losses
+#   leave roughly 20 W for audio. At 12 V the TAS5805M cannot reach its
+#   label power anyway; volume_max is capped below 0 dB as a first,
+#   starting setting; this is NOT a measured power/current limiter.
+#   Raise it step by step while watching the switch's PoE power reading.
+# ============================================================
+
+substitutions:
+  name: poe-speaker
+  friendly_name: PoE Speaker
+
+  # Hardware actually fitted on the prototype
+  enable_led: "false"
+  enable_ir: "false"
+  enable_lan: "true"      # W5500 module fitted; Ethernet preferred, Wi-Fi as fallback
+  enable_oled: "false"    # must stay off: shares SPI pins with the W5500
+
+  # Keep this SHA equal to packages.sonocotta_base.ref
+  sonocotta_ref: 0891337a802c964a618b3b5167b7726d02add70c
+
+  # Audio: announcements and background music, not hi-fi
+  tas58xx_branch: 89f29cfd687200e908a6459404abfbb513adb17d
+  tas58xx_dac_mode: BTL         # stereo
+  tas58xx_mixer_mode: STEREO
+  tas58xx_modulation: BD_MODE   # recommended by upstream for 12 V or less
+  tas58xx_analog_gain: 0db
+  tas58xx_volume_max: -3dB      # initial setting, not a power limiter
+  tas58xx_volume_min: -60dB
+
+packages:
+  sonocotta_base:
+    url: https://github.com/sonocotta/esp32-audio-dock
+    ref: 0891337a802c964a618b3b5167b7726d02add70c
+    files:
+      - firmware/esphome/3-louder-esp32/louder-esp32-s3-idf-sendspin.yaml
+
+# Keep the DSP startup audio at the same revision as the driver.
+audio_file:
+  - id: !extend startup_sync_sound
+    file: https://raw.githubusercontent.com/mrtoy-me/esphome-tas58xx/89f29cfd687200e908a6459404abfbb513adb17d/components/tas58xx/silent_boot.flac

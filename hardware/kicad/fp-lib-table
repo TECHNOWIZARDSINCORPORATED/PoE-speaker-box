@@ -1,0 +1,4 @@
+(fp_lib_table
+ (version 7)
+ (lib (name "PoESpeaker") (type "KiCad") (uri "${KIPRJMOD}/PoESpeaker.pretty") (options "") (descr "PoE speaker footprints"))
+)

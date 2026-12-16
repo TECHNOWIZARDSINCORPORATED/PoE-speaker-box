@@ -1,0 +1,42 @@
+# ============================================================
+# PoE-speaker prototype - mono (variant B, one speaker per box)
+# ============================================================
+# Same hardware as poe-speaker-stereo.yaml. The TAS5805M runs in PBTL
+# (parallel bridge-tied load) to increase output current capability.
+# At unchanged supply voltage and speaker impedance, power does not
+# automatically double. The PoE power budget still applies.
+#
+# Wiring in PBTL differs from stereo: check Sonocotta's README section
+# on PBTL before connecting the speaker.
+# ============================================================
+
+substitutions:
+  name: poe-speaker-mono
+  friendly_name: PoE Speaker Mono
+
+  enable_led: "false"
+  enable_ir: "false"
+  enable_lan: "true"
+  enable_oled: "false"
+
+  sonocotta_ref: 0891337a802c964a618b3b5167b7726d02add70c
+
+  tas58xx_dac_mode: PBTL
+  tas58xx_mixer_mode: MONO
+  tas58xx_modulation: BD_MODE
+  tas58xx_analog_gain: 0db
+  tas58xx_volume_max: -3dB      # initial setting; verify power on the bench
+  tas58xx_volume_min: -60dB
+  tas58xx_branch: 89f29cfd687200e908a6459404abfbb513adb17d
+
+packages:
+  sonocotta_base:
+    url: https://github.com/sonocotta/esp32-audio-dock
+    ref: 0891337a802c964a618b3b5167b7726d02add70c
+    files:
+      - firmware/esphome/3-louder-esp32/louder-esp32-s3-idf-sendspin.yaml
+
+# Keep the DSP startup audio at the same revision as the driver.
+audio_file:
+  - id: !extend startup_sync_sound
+    file: https://raw.githubusercontent.com/mrtoy-me/esphome-tas58xx/89f29cfd687200e908a6459404abfbb513adb17d/components/tas58xx/silent_boot.flac

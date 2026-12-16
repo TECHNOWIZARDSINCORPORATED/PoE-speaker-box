@@ -1,0 +1,62 @@
+# Prototype: Louder-ESP32-S3 + W5500, no OLED.
+# SW1 between GPIO47 (unused display CS) and logic GND.
+# Verify access to GPIO47 on your actual board revision before wiring.
+# OFF/open = stereo; ON/closed = mono (L+R)/2 on BOTH BTL channels.
+# Set the switch while power is off. Sampled once on startup.
+# Never connect L/R speaker outputs together or to GND.
+substitutions:
+  name: poe-speaker-dip
+  friendly_name: PoE Speaker
+  mode_switch_pin: GPIO47
+  tas58xx_dac_mode: BTL
+  tas58xx_mixer_mode: STEREO
+
+packages:
+  prototype: !include poe-speaker-stereo.yaml
+
+# The DIP sets the startup mode after upstream restores its settings.
+# Upstream's software mixer remains available for bench testing; rebooting
+# reapplies the DIP. Production firmware must hide that software override.
+
+binary_sensor:
+  - platform: gpio
+    id: mono_dip
+    internal: true
+    pin:
+      number: ${mode_switch_pin}
+      mode:
+        input: true
+        pullup: true
+      inverted: true
+    filters:
+      - delayed_on_off: 20ms
+
+text_sensor:
+  - platform: template
+    id: selected_audio_mode
+    name: Audio Mode
+    update_interval: 5s
+    lambda: |-
+      switch (id(external_dac).get_mixer_mode()) {
+        case esphome::tas58xx::MONO: return {"Mono"};
+        case esphome::tas58xx::STEREO: return {"Stereo"};
+        default: return {"Software override"};
+      }
+
+esphome:
+  on_boot:
+    - priority: -100
+      then:
+        - wait_until:
+            condition:
+              lambda: return id(mono_dip).has_state();
+            timeout: 1s
+        - lambda: |-
+            const bool mono = id(mono_dip).state;
+            const auto mode = mono ? esphome::tas58xx::MONO : esphome::tas58xx::STEREO;
+            if (!id(external_dac).set_mixer_mode(mode)) {
+              ESP_LOGE("poe_mode", "Could not apply audio mode; restart before playback");
+              id(selected_audio_mode).publish_state("ERROR");
+              return;
+            }
+            id(selected_audio_mode).publish_state(mono ? "Mono" : "Stereo");

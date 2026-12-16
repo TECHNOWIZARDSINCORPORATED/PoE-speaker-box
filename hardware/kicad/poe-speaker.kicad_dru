@@ -1,0 +1,46 @@
+(version 1)
+(rule "PoE primary to secondary"
+  (condition "A.hasNetclass('PoE primary') != B.hasNetclass('PoE primary')")
+  (constraint clearance (min 2mm)))
+(rule "Primary tracks on outer layers only L2"
+  (layer "In1.Cu")
+  (condition "A.hasNetclass('PoE primary')")
+  (constraint disallow track))
+(rule "Primary tracks on outer layers only L3"
+  (layer "In2.Cu")
+  (condition "A.hasNetclass('PoE primary')")
+  (constraint disallow track))
+# J1 pads 5 and 7: 2.54 mm pitch minus 1.30 mm copper = 1.24 mm.
+# Retain the 2 mm DRC finding pending assembled-board insulation review.
+(rule "Speaker return clearance to board edge"
+  (condition "A.NetName == '/SPK_RN'")
+  (constraint edge_clearance (min 0.5mm)))
+(rule "Reserve ground plane under speaker return"
+  (layer "In1.Cu")
+  (condition "A.NetName == '/SPK_RN'")
+  (constraint disallow track))
+(rule "Review isolation of J1 fixed pads 5 and 7"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('J1') && B.memberOfFootprint('J1') && ((A.Pad_Number == '5' && B.Pad_Number == '7') || (A.Pad_Number == '7' && B.Pad_Number == '5'))")
+  (severity warning)
+  (constraint clearance (min 2mm)))
+(rule "J1 pad 5-7 drawing minimum on PCB"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('J1') && B.memberOfFootprint('J1') && ((A.Pad_Number == '5' && B.Pad_Number == '7') || (A.Pad_Number == '7' && B.Pad_Number == '5'))")
+  (constraint physical_clearance (min 1.24mm)))
+
+(rule "Keep speaker outputs off In1.Cu"
+  (layer "In1.Cu")
+  (condition "A.NetName == '/SPK_LP' || A.NetName == '/SPK_LN' || A.NetName == '/SPK_RP' || A.NetName == '/SPK_RN'")
+  (constraint disallow track))
+
+(rule "Keep speaker outputs off In2.Cu"
+  (layer "In2.Cu")
+  (condition "A.NetName == '/SPK_LP' || A.NetName == '/SPK_LN' || A.NetName == '/SPK_RP' || A.NetName == '/SPK_RN'")
+  (constraint disallow track))
+
+(rule "Keep switching outputs beside U3 on B.Cu"
+  (condition "(A.NetName == '/AMP_LP' || A.NetName == '/AMP_LN' || A.NetName == '/AMP_RP' || A.NetName == '/AMP_RN') && A.Layer != 'B.Cu'")
+  (constraint disallow track))
+
+(rule "No vias before the speaker filters"
+  (condition "(A.NetName == '/AMP_LP' || A.NetName == '/AMP_LN' || A.NetName == '/AMP_RP' || A.NetName == '/AMP_RN')")
+  (constraint disallow via))
