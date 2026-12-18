@@ -1,5 +1,7 @@
 # PoE Speaker Box
 
+![Rev 8 board, KiCad render](docs/images/poe-speaker-rev8-overzicht.png)
+
 This project adapts the Louder-ESP32-S3 board by Sonocotta to Power over Ethernet. A single network cable supplies power and data, and the board drives a pair of passive speakers. It is controlled from Home Assistant / Music Assistant via ESPHome.
 
 The idea is to reuse existing passive (bookshelf) speakers for music and notifications, with one cable to the speaker and local control without a cloud service.
@@ -17,12 +19,12 @@ The idea is to reuse existing passive (bookshelf) speakers for music and notific
 
 ## Status
 
-Revision 7. No boards have been built or tested yet; a first run of 10 boards is planned. The rev 7 firmware is untested and the enclosure has not been updated for rev 7.
+Revision 8. No boards have been built or tested yet; a first run of 10 boards is planned. The firmware (written for rev 7) is untested and the enclosure has not been updated for rev 7 or rev 8.
 
 ## Contents
 
 - `hardware/kicad` – KiCad project, symbols and footprints
-- `hardware/production/rev7` – Gerbers, BOM, CPL and STEP model
+- `hardware/production/rev8` – Gerbers, BOM and CPL
 - `hardware/enclosure` – 3D-printable enclosure (parametric Python script and STL files)
 - `firmware` – ESPHome configuration for rev 7; `louder-prototype` holds the earlier configs for the Louder board
 
