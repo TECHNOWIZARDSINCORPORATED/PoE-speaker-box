@@ -25,6 +25,7 @@ Revision 8. No boards have been built or tested yet; a first run of 10 boards is
 
 - `hardware/kicad` – KiCad project, symbols and footprints
 - `hardware/production/rev8` – Gerbers, BOM and CPL
+- `hardware/production/rev7` – production files of the previous revision, including a STEP model
 - `hardware/enclosure` – 3D-printable enclosure (parametric Python script and STL files)
 - `firmware` – ESPHome configuration for rev 7; `louder-prototype` holds the earlier configs for the Louder board
 
