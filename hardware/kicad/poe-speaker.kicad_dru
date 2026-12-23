@@ -2,6 +2,15 @@
 (rule "PoE primary to secondary"
   (condition "A.hasNetclass('PoE primary') != B.hasNetclass('PoE primary')")
   (constraint clearance (min 2mm)))
+# The shield can be touched. J1 itself leaves 1.92 mm between pad 10 and SH.
+(rule "PoE pairs to jack shield"
+  (condition "A.NetName == '/JACK_SHIELD' && B.NetName != '/JACK_SHIELD' && B.hasNetclass('PoE primary')")
+  (constraint clearance (min 1.9mm)))
+# JLCPCB asks 0.30 mm from a component hole to inner copper. Pads 5 and 7 have no ring there.
+(rule "J1 pins to inner planes"
+  (layer inner)
+  (condition "A.memberOfFootprint('J1') && A.Type == 'Pad' && B.Type == 'Zone'")
+  (constraint hole_clearance (min 0.35mm)))
 (rule "Primary tracks on outer layers only L2"
   (layer "In1.Cu")
   (condition "A.hasNetclass('PoE primary')")
