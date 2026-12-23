@@ -1,0 +1,97 @@
+{
+  "esphome": "2026.11.2",
+  "esp_idf": "5.5.6",
+  "target": "ESP32-S3-WROOM-1-N8R8",
+  "hardware_revision": 10,
+  "date": "2026-12-22",
+  "config_valid": true,
+  "gpio_netlist_checks": 17,
+  "compile": "success",
+  "hardware_tested": false,
+  "credentials": "Disposable local test credentials. No production images.",
+  "ram_static_bytes": 73655,
+  "flash_used_bytes": 1095019,
+  "app_partition_bytes": 3932160,
+  "warning": "micro-opus silk/NLSF2A.c: cos_LSF_QA may be used uninitialized (-Wmaybe-uninitialized)",
+  "adc_model": {
+    "temperature_c": [
+      0,
+      70
+    ],
+    "supply_v": [
+      11.6,
+      12.4
+    ],
+    "logic_v": [
+      3.0,
+      3.6
+    ],
+    "component_tolerance_percent": 1,
+    "gpio1_v": [
+      0.882,
+      0.978
+    ],
+    "gpio7_v": [
+      0.113,
+      1.231
+    ],
+    "note": "Static divider and beta model only. Verify both power-up and EN reset on hardware."
+  },
+  "sha256": {
+    "poe-speaker-rev10.yaml": "d5b7079bfe2a4484b3398c2d0e665657966a7883bdb47b86b6462459d8365cf9"
+  },
+  "buck_model": {
+    "r16_ohm": 33000,
+    "r17_ohm": 10000,
+    "nominal_v": 3.3024,
+    "static_limits_v": [
+      3.1718,
+      3.4366
+    ],
+    "ntc_reference_v": 3.3,
+    "note": "1% resistor corners and 0.749–0.787 V feedback reference. Verify ripple at C46 and C54 on hardware."
+  },
+  "tas5805m": {
+    "analog_gain_db": -6.5,
+    "digital_range_db": [
+      -53.5,
+      -11.5
+    ],
+    "combined_range_db": [
+      -60,
+      -18
+    ],
+    "matched_volume_samples": 101,
+    "activation_switch": true,
+    "esp_restart_button": true,
+    "hardware_fault_recovery_tested": false
+  },
+  "psram": {
+    "mode": "octal",
+    "ecc_enabled": true,
+    "usable_mib_nominal": 7.5,
+    "runtime_checked": false
+  },
+  "ch390h": {
+    "esp_eth_driver": "0.4.1",
+    "gpio_reset": 5,
+    "active_low": true,
+    "reset_pulse_us": 2000,
+    "wait_after_reset_us": 10000,
+    "gpio_setup_priority": 800,
+    "normal_boot_reset_priority": 700,
+    "ethernet_setup_priority": 250,
+    "driver_reset_pin": null,
+    "timing_verified_on_hardware": false,
+    "recovery_path": "ESPHome safe mode bypasses the normal boot reset. Verify Ethernet recovery on the prototype and retain local USB/UART access."
+  },
+  "images_checked": {
+    "firmware.factory.bin": 1160672,
+    "firmware.ota.bin": 1095136
+  },
+  "compiled_as": {
+    "file": "poe-speaker-rev9.yaml",
+    "sha256": "3cc2f223ebc802a058d35dd27cdc127aaca570d497ddab416fcd4588050383a5",
+    "note": "Internal name before the rename. The rev 10 file differs in the first comment line only. It was not compiled again; esphome config accepts it."
+  }
+}
