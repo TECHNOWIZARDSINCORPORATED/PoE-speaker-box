@@ -65,12 +65,12 @@ print("dip ok")
 
 # ---------- DORABO DB126V-5.0-4P screw terminal ----------
 t=FP("TerminalBlock_DORABO_DB126V-5.0-4P_1x04_P5.00mm",
- "DORABO DB126V-5.0-4P screw terminal block, 4 poles, 5.0 mm pitch, PCB hole 1.40 mm, body 20.0 x 7.7 x 10.2 mm. Wire entry toward -Y (4.0 mm from the pin row; read from the DORABO side view, check before ordering). Source: DORABO drawing DB126V-5.0-XXP-C-P.",
+ "DORABO DB126V-5.0-4P screw terminal block, 4 poles, 5.0 mm pitch, PCB hole 1.40 mm, body 20.0 x 7.7 x 10.2 mm. Wire entry toward -Y, 3.7 mm from the pin row (DORABO drawing, confirmed with the JLCPCB library). Source: DORABO drawing DB126V-5.0-XXP-C-P.",
  "screw terminal DORABO DB126V 5.0mm","through_hole",{"LCSC":"C717432"})
 for i in range(4): t.tht(i+1,"rect" if i==0 else "circle",i*5.0,0,2.6,1.4)
-t.rect(-2.5,-4.0,17.5,3.7,"F.Fab",0.1)
-t.rect(-2.62,-4.12,17.62,3.82,"F.SilkS",0.12)
-t.rect(-3.0,-4.5,18.0,4.2,"F.CrtYd",0.05)
+t.rect(-2.5,-3.7,17.5,4.0,"F.Fab",0.1)
+t.rect(-2.62,-3.82,17.62,4.12,"F.SilkS",0.12)
+t.rect(-3.0,-4.2,18.0,4.5,"F.CrtYd",0.05)
 t.text("user","wire entry",7.5,-3.2,"F.Fab",0.7)
 t.text("reference","REF**",7.5,5.0,"F.SilkS"); t.text("value","DB126V-5.0-4P",7.5,-5.4,"F.Fab")
 t.write("TerminalBlock_DORABO_DB126V-5.0-4P_1x04_P5.00mm.kicad_mod")
