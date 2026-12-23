@@ -22,9 +22,9 @@ Mounting (any one is enough)
      presses on).
   3. Optional strap slots through both rails (STRAP = True) for a Velcro strap.
 
-The board layout below is an ASSUMPTION that follows layoutregels-v1 §3
-(connectors on one long edge). Update PARTS once the PCB is laid out; cut-outs,
-vents and the lid follow automatically.
+The board layout follows PCB rev 10 (23 December 2026). KICAD_PARTS holds the
+KiCad coordinates; x is flipped below, because KiCad's y axis points down and
+the enclosure's y axis points up. Cut-outs, vents and the lid follow.
 
 Outputs: v2_bak.stl, v2_deksel.stl, v2_parts.json (for renders)
 Units: mm. Board origin = bottom-left corner of the PCB, z = PCB top surface.
@@ -42,32 +42,50 @@ STRAP_W, STRAP_H = 26.0, 2.2
 PCB_X, PCB_Y, PCB_T = 75.0, 50.0, 1.6
 HOLES = [(3.5, 3.5), (71.5, 3.5), (3.5, 46.5), (71.5, 46.5)]   # M2.5 (watch J1/J2 clash; see notes)
 
-# wall: 'bottom' (y = 0, cable side). Parts without wall are internal.
-PARTS = [
-    dict(n="RJ45 PoE magjack HR871150C", c="#c3c6cb", x=7,  y=-0.2, w=16, d=21.2, h=13.3, wall="bottom", metal=0.9, hot=0),
-    dict(n="Speakerklem DB126V-5.0-4P",  c="#2f8f4e", x=47, y=-0.5, w=20, d=7.7, h=10.5, wall="bottom"),
-    dict(n="Bruggelijkrichters + TVS",   c="#141414", x=7,  y=23, w=10, d=8, h=2.4),
-    dict(n="SDAPO DP9900M-12V",          c="#2a5d8f", x=7,  y=33, w=21.2, d=14, h=13.4, hot=1),
-    dict(n="Elco 470 uF",                c="#2f3b4d", x=30, y=37, w=10, d=10, h=10.5, cyl=True),
-    dict(n="Buck 3,3 V",                 c="#101114", x=42, y=42, w=5, d=4, h=1.6),
-    dict(n="Spoel 68 uH",                c="#2a2a2a", x=42, y=35, w=5, d=5, h=4.0),
-    dict(n="ESP32-S3-WROOM-1-N8R8",      c="#c9ccd1", x=26, y=1,  w=18, d=25.5, h=3.1, metal=0.9),
-    dict(n="W5500",                      c="#101114", x=33, y=27, w=7, d=7, h=1.6),
-    dict(n="DIP mono/stereo",            c="#c23b3b", x=44, y=27, w=4, d=7, h=2.5),
-    dict(n="TAS5805M",                   c="#101114", x=55, y=38, w=9.7, d=6.4, h=1.2, hot=1),
-    dict(n="Spoel 10 uH", c="#2a2a2a", x=52,   y=10, w=7.1, d=6.6, h=3.0),
-    dict(n="Spoel 10 uH", c="#2a2a2a", x=59.5, y=10, w=7.1, d=6.6, h=3.0),
-    dict(n="Spoel 10 uH", c="#2a2a2a", x=52,   y=18, w=7.1, d=6.6, h=3.0),
-    dict(n="Spoel 10 uH", c="#2a2a2a", x=59.5, y=18, w=7.1, d=6.6, h=3.0),
-    dict(n="Serviceheader UART (J3)",    c="#101114", x=56, y=28, w=12.7, d=2.5, h=8.5),
+# KiCad coordinates of rev 10: x0, y0 = smallest x and y of the body on the board.
+# wall: 'bottom' (y = 0, cable side). side 'B' = underside of the PCB.
+# Use component envelopes for the mechanical fit checks. Dimensions in mm.
+KICAD_PARTS = [
+    dict(n="RJ45 PoE magjack HR871150C", c="#c3c6cb", x=7.2,  y=0.0,  w=16.0, d=21.2, h=13.3, wall="bottom", metal=0.9),
+    dict(n="Speakerklem DB126V-5.0-4P",  c="#2f8f4e", x=47.0, y=0.5,  w=20.0, d=7.7,  h=10.5, wall="bottom"),
+    dict(n="SDAPO DP9900M-12V",          c="#2a5d8f", x=4.855, y=27.8, w=21.29, d=11.4, h=13.85, hot=1),
+    dict(n="Elco 470 uF",                c="#2f3b4d", x=25.35, y=1.75, w=10.5, d=10.5, h=10.5, cyl=True),
+    dict(n="ESP32-S3-WROOM-1-N8R8",      c="#c9ccd1", x=34.3, y=24.05, w=18.0, d=25.5, h=3.1, metal=0.9),
+    dict(n="BOOT-knop SW2",              c="#222222", x=66.25, y=9.95, w=6.5, d=5.1,  h=1.5),
+    dict(n="DIP mono/stereo SW1",        c="#c23b3b", x=61.96, y=32.0, w=4.1, d=6.0,  h=3.6),
+    dict(n="Status-led D3",              c="#f2f2f2", x=69.0, y=37.1, w=1.6, d=0.8,  h=0.8),
+    dict(n="TAS5805M U3",    c="#101114", x=56.15, y=21.8, w=9.7, d=4.4, h=1.2, side="B", hot=1),
+    dict(n="Spoel 10 uH L1", c="#2a2a2a", x=67.55, y=8.4, w=6.9, d=7.4, h=3.0, side="B"),
+    dict(n="Spoel 10 uH L2", c="#2a2a2a", x=60.15, y=8.4, w=6.9, d=7.4, h=3.0, side="B"),
+    dict(n="Spoel 10 uH L4", c="#2a2a2a", x=52.75, y=8.4, w=6.9, d=7.4, h=3.0, side="B"),
+    dict(n="Spoel 10 uH L3", c="#2a2a2a", x=45.35, y=8.4, w=6.9, d=7.4, h=3.0, side="B"),
+    dict(n="Spoel 3,3 uH L5", c="#2a2a2a", x=18.0, y=35.0, w=6.0, d=6.0, h=4.5, side="B"),
+    # C1 at (67.25, 6.575), rotated 180°. Bound both 1 × 1.45 pads at ±0.95 mm.
+    dict(n="Condensator C1", c="#b08d57", x=65.8, y=5.85, w=2.9, d=1.45, h=1.45, side="B"),
+    dict(n="Gelijkrichter BR1", c="#141414", x=3.7, y=21.35, w=4.6, d=5.3, h=1.72, side="B"),
+    dict(n="Gelijkrichter BR2", c="#141414", x=12.7, y=23.35, w=4.6, d=5.3, h=1.72, side="B"),
+    dict(n="Veiligheidscondensator C51 (DNP)", c="#b08d57", x=4.4, y=33.4, w=3.2, d=4.5, h=2.8, side="B"),
 ]
+# Shield springs of J1 (18.35 +/- 1.00 wide, 14.50 +/- 0.50 high): fit check only,
+# they sit behind the wall and do not go through the cut-out.
+SPRINGS = dict(x=PCB_X - 15.2 - 19.35 / 2, y=1.0, w=19.35, d=6.5, h=15.0)
+# Seen from the lid with the connectors down, KiCad's x runs from right to left.
+PARTS = [dict(p, x=round(PCB_X - p["x"] - p["w"], 3)) for p in KICAD_PARTS]
+
+
+def part(name):
+    return next(p for p in PARTS if name in p["n"])
+
 
 # ---------------- enclosure ----------------
 WALL, FLOOR, LID = 2.2, 2.0, 2.0
-GAP = 1.0
-STANDOFF_H = 4.0
-TOP_CLEAR = 2.0
+GAP = 1.0                  # around the PCB at the cable side and the top
+GAP_X = 6.0                # left and right: room for the lid screw bosses beside the PCB
+STANDOFF_H = 6.0           # L5 is 4.5 mm high
+TOP_CLEAR = 1.55           # existing lid height minus U4 at 13.35 + 0.50 mm
 CUT_CLEAR = 0.6
+PART_CLEAR = 0.5           # room around parts next to a standoff
+BTN_D, LED_D = 4.5, 3.0    # lid holes over SW2 (push with a pen) and D3
 SLOT_W, SLOT_PITCH = 1.6, 4.0
 CORNER_R = 5.0
 
@@ -79,11 +97,11 @@ KH_FACE = 1.5              # rail-face layer the shaft slides in
 KH_TRAVEL = 8.0            # entry centre to slot end
 VHB_DEPTH = 0.4
 
-IX, IY = PCB_X + 2 * GAP, PCB_Y + 2 * GAP
-TALLEST = max(p["h"] for p in PARTS)
+IX, IY = PCB_X + 2 * GAP_X, PCB_Y + 2 * GAP
+TALLEST = max(p["h"] for p in PARTS if p.get("side") != "B")
 INNER_H = STANDOFF_H + PCB_T + TALLEST + TOP_CLEAR
 OX, OY, OZ = IX + 2 * WALL, IY + 2 * WALL, FLOOR + INNER_H
-PX, PY, PZ = WALL + GAP, WALL + GAP, FLOOR + STANDOFF_H + PCB_T
+PX, PY, PZ = WALL + GAP_X, WALL + GAP, FLOOR + STANDOFF_H + PCB_T
 RAIL_X = [RAIL_INSET, OX - RAIL_INSET - RAIL_W]
 KH_Y = OY - 9.0 - KH_TRAVEL          # entry centre; slot ends 9 mm below the top
 
@@ -148,6 +166,12 @@ def base():
         x, y = PX + hx, PY + hy
         b = b + cyl(5.5, STANDOFF_H, (x, y, FLOOR))
         cuts.append(cyl(2.2, STANDOFF_H + 1, (x, y, FLOOR)))
+    # Recess a standoff only when the underside envelope needs it.
+    for p in PARTS:
+        if p.get("side") == "B":
+            z = PZ - PCB_T - p["h"] - PART_CLEAR
+            cuts.append(box(p["w"] + 2 * PART_CLEAR, p["d"] + 2 * PART_CLEAR, p["h"] + PART_CLEAR + 0.01,
+                            (PX + p["x"] - PART_CLEAR, PY + p["y"] - PART_CLEAR, z)))
     # lid screw bosses (corners)
     for x, y in ((WALL, WALL), (OX - WALL - 5, WALL), (WALL, OY - WALL - 5), (OX - WALL - 5, OY - WALL - 5)):
         b = b + box(5, 5, INNER_H, (x, y, FLOOR))
@@ -172,9 +196,10 @@ def base():
     for xw in (-1, OX - WALL - 1):
         cuts += slots_y(WALL + 7, WALL + 7 + IY * 0.3, slot_z0, slot_h, xw, WALL + 2)
         cuts += slots_y(OY - WALL - 7 - IY * 0.3, OY - WALL - 7, slot_z0, slot_h, xw, WALL + 2)
-    # floor slots between the rails, low and high (air gap behind = second chimney)
+    # floor slots between the rails: low, under the amplifier (U3 is on the
+    # underside of the PCB) and high (air gap behind = second chimney)
     fx0, fx1 = RAIL_X[0] + RAIL_W + 2, RAIL_X[1] - 2
-    for yy in (WALL + 3, OY - WALL - 3 - 10):
+    for yy in (WALL + 3, PY + 19, OY - WALL - 3 - 10):
         x = fx0
         while x + SLOT_W <= fx1:
             # skip the standoffs
@@ -203,12 +228,14 @@ def base():
     return b + r
 
 
-def hexgrid(x0, y0, w, d, hole=2.6, pitch=3.6):
+def hexgrid(x0, y0, w, d, keepout=(), hole=2.6, pitch=3.6):
+    """keepout: (x, y, radius) circles that stay closed."""
     holes, row, y = [], 0, y0 + hole / 2
     while y + hole / 2 <= y0 + d:
         x = x0 + hole / 2 + (pitch / 2 if row % 2 else 0)
         while x + hole / 2 <= x0 + w:
-            holes.append(Manifold.cylinder(LID + 2, hole / 2, hole / 2, 6).translate([x, y, -1]))
+            if all((x - kx) ** 2 + (y - ky) ** 2 > (kr + hole / 2 + 0.8) ** 2 for kx, ky, kr in keepout):
+                holes.append(Manifold.cylinder(LID + 2, hole / 2, hole / 2, 6).translate([x, y, -1]))
             x += pitch
         y += pitch * 0.866
         row += 1
@@ -220,10 +247,20 @@ def lid(assembled=False):
     cuts = []
     for x, y in ((WALL, WALL), (OX - WALL - 5, WALL), (WALL, OY - WALL - 5), (OX - WALL - 5, OY - WALL - 5)):
         cuts.append(cyl(2.6, LID + 2, (x + 2.5, y + 2.5, -1)))
-    # hex outlet over the hot zone (top band of the board)
-    cuts += hexgrid(WALL + 8, OY - WALL - 17, OX - 2 * WALL - 16, 14)
+    # openings over the BOOT button, the DIP switch and the status LED
+    mid = lambda p: (PX + p["x"] + p["w"] / 2, PY + p["y"] + p["d"] / 2)
+    sw2, sw1, led = mid(part("SW2")), mid(part("SW1")), mid(part("D3"))
+    cuts.append(cyl(BTN_D, LID + 2, (*sw2, -1)))
+    cuts.append(cyl(LED_D, LID + 2, (*led, -1)))
+    cuts.append(box(5.0, 7.0, LID + 2, (sw1[0] - 2.5, sw1[1] - 3.5, -1)))
+    # hex outlet over the hot parts (PoE module, amplifier)
+    hot = [p for p in PARTS if p.get("hot")]
+    y0 = PY + min(p["y"] for p in hot) - 1
+    y1 = PY + max(p["y"] + p["d"] for p in hot) + 4
+    cuts += hexgrid(WALL + 8, y0, OX - 2 * WALL - 16, y1 - y0,
+                    keepout=[(*sw1, 4.3), (*led, LED_D / 2)])
     # screwdriver slot over the speaker-terminal screws
-    j2 = next(p for p in PARTS if p["n"].startswith("Speakerklem"))
+    j2 = part("Speakerklem")
     cuts.append(box(j2["w"] - 1, 4.0, LID + 2, (PX + j2["x"] + 0.5, PY + j2["y"] + 2.0, -1)))
     l = l - Manifold.batch_boolean(cuts, OpType.Add)
     return l.translate([0, 0, OZ]) if assembled else l
@@ -241,18 +278,38 @@ def check_layout():
         if a["x"] < -0.5 or a["x"] + a["w"] > PCB_X + 0.5 or a["y"] < -1 or a["y"] + a["d"] > PCB_Y + 0.5:
             msgs.append(f"buiten print: {a['n']}")
         for b in PARTS[i + 1:]:
-            if a["x"] < b["x"] + b["w"] and b["x"] < a["x"] + a["w"] and a["y"] < b["y"] + b["d"] and b["y"] < a["y"] + a["d"]:
+            if a.get("side") == b.get("side") and a["x"] < b["x"] + b["w"] and b["x"] < a["x"] + a["w"] and a["y"] < b["y"] + b["d"] and b["y"] < a["y"] + a["d"]:
                 msgs.append(f"overlap: {a['n']} / {b['n']}")
     for hx, hy in HOLES:
         for p in PARTS:
-            if p["x"] - 2.75 < hx < p["x"] + p["w"] + 2.75 and p["y"] - 2.75 < hy < p["y"] + p["d"] + 2.75:
+            if p.get("side") != "B" and p["x"] - 2.75 < hx < p["x"] + p["w"] + 2.75 and p["y"] - 2.75 < hy < p["y"] + p["d"] + 2.75:
                 msgs.append(f"montagegat ({hx},{hy}) onder {p['n']}")
+    # Compare the full width of the centred J1 springs with the C10 envelope.
+    c10 = part("Elco")
+    if (c10["x"] + c10["w"] >= SPRINGS["x"] and c10["x"] <= SPRINGS["x"] + SPRINGS["w"]
+            and c10["y"] + c10["d"] >= SPRINGS["y"] and c10["y"] <= SPRINGS["y"] + SPRINGS["d"]):
+        msgs.append("overlap: veerlippen RJ45 / C10")
     return msgs
 
 
+def check_fit():
+    """The PCB and every part must be free of the box and the lid."""
+    b, l = base(), lid(True)
+    solids = [("print", box(PCB_X, PCB_Y, PCB_T, (PX, PY, PZ - PCB_T + 0.01)))]
+    for p in PARTS:
+        z = PZ - PCB_T - p["h"] if p.get("side") == "B" else PZ
+        solids.append((p["n"], box(p["w"], p["d"], p["h"], (PX + p["x"], PY + p["y"], z))))
+    s = SPRINGS
+    solids.append(("veerlippen RJ45", box(s["w"], s["d"], s["h"], (PX + s["x"], PY + s["y"], PZ))))
+    return [f"botsing: {n} / {m}" for n, s in solids for m, e in (("bak", b), ("deksel", l))
+            if (s ^ e).volume() > 1e-3]
+
+
 if __name__ == "__main__":
-    for m in check_layout():
-        print("LET OP:", m)
+    problems = check_layout()
+    assert not problems, problems
+    botsingen = check_fit()
+    assert not botsingen, botsingen
     print(f"Buitenmaat: {OX:.1f} x {OY:.1f} x {OZ + LID + RAIL_H:.1f} mm incl. rails "
           f"(kast {OZ + LID:.1f}, binnenhoogte {INNER_H:.1f})")
     print(f"Keyholes: hart-op-hart {RAIL_X[1] - RAIL_X[0]:.1f} mm, schroefpositie {OY - 9:.1f} mm boven onderkant")
@@ -260,6 +317,6 @@ if __name__ == "__main__":
     assert bt.is_watertight and lt.is_watertight, "mesh niet waterdicht"
     bt.export("v2_bak.stl"); lt.export("v2_deksel.stl")
     tm(lid(True)).export("/tmp/v2_deksel_assembled.stl")
-    parts = [dict(p, X=PX + p["x"], Y=PY + p["y"], Z=PZ) for p in PARTS]
+    parts = [dict(p, X=PX + p["x"], Y=PY + p["y"], Z=PZ - PCB_T - p["h"] if p.get("side") == "B" else PZ) for p in PARTS]
     json.dump(dict(size=[OX, OY, OZ], pcb=[PX, PY, PZ, PCB_X, PCB_Y, PCB_T], parts=parts), open("v2_parts.json", "w"), indent=1)
     print("volume bak/deksel cm3:", round(bt.volume / 1000, 1), round(lt.volume / 1000, 1))
