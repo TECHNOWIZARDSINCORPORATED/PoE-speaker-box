@@ -67,5 +67,5 @@ def check(config, netlist):
 
 if __name__ == "__main__":
     profile = yaml.load((HERE / "poe-speaker-rev7.yaml").read_text(), Loader=yaml.BaseLoader)
-    xml = ET.parse(HERE.parent / "hardware/kicad/controle.xml")
+    xml = ET.parse(HERE.parent / "hardware/kicad/controle-rev7.xml")
     print(f"Rev 7: {check(profile, xml)} GPIOs and circuit checks OK")
